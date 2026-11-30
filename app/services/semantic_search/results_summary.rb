@@ -79,11 +79,16 @@ module SemanticSearch
       LABELS.zip(docs.first(Settings.results_summary.max_documents)).to_h.compact
     end
 
+    # Hidden thinking counts against max_tokens and grows with the prompt: at
+    # 500 a full page of results often ran out before any visible text. The
+    # visible summary's length is set by the prompt ("2-3 sentences"), not this.
+    MAX_TOKENS = 2000
+
     def fetch_summary(query, total, candidates)
       messages = [{ role: 'system', content: system_prompt },
                   { role: 'user', content: user_prompt(query, total, candidates) }]
       ChatCompletionService.new(timeout: Settings.results_summary.timeout)
-                           .complete(messages, model: Settings.results_summary.model, max_tokens: 500,
+                           .complete(messages, model: Settings.results_summary.model, max_tokens: MAX_TOKENS,
                                                reasoning_effort: Settings.results_summary.reasoning_effort)
                            .strip
     end
@@ -102,12 +107,16 @@ module SemanticSearch
           material's tone, quality, importance, or interest (no "rich", "valuable", "notable",
           "fascinating", "lighthearted"), and do not judge how relevant, strong, or close a match
           any result is to the search (no "best", "strongest", "most relevant", "loosest", "least
-          relevant", "only loosely related").
+          relevant", "only loosely related"). Do not sort, group, or contrast results by how closely
+          they relate to the search (no "other results are less directly about...", "several
+          results also cover unrelated subjects").
         - When you mention one of the labeled results given to you, refer to it by its title or a
           short description of it - NEVER by its letter (do not write "result B" or similar) - and
           put its exact marker immediately after, like this: Yamato Ichihashi papers[[B]]. Only use
           markers you were given - never invent a letter or use one that was not listed.
-        - Write 2-3 plain sentences. No headings, no lists, no HTML or markdown.
+        - Write 2-3 plain sentences, under about 90 words in total. No headings, no lists, no HTML or
+          markdown. You are given a full page of results so you can describe the page as a whole -
+          mention a few representative results, not every one.
         - If there isn't enough information to say something specific, write a shorter, more general
           summary rather than guessing. Do not comment on what information is missing or how the
           results are described (no "described by title only", "contents are not described here").
@@ -120,40 +129,8 @@ module SemanticSearch
     def user_prompt(query, total, candidates)
       lines = ["Search query: \"#{query}\"", "Total matching results: #{total}", '',
                'Results you may cite, in the order they appear on the page:']
-      candidates.each { |label, doc| lines << "#{label}. #{describe(doc)}" }
+      candidates.each { |label, doc| lines << "#{label}. #{DocumentDescription.for(doc)}" }
       lines.join("\n")
-    end
-
-    def describe(doc)
-      parts = [title_of(doc)]
-      parts << "collection: #{collection_title_of(doc)}" if collection_title_of(doc).present?
-      parts << "repository: #{repository_of(doc)}" if repository_of(doc).present?
-      parts << "format/extent: #{extent_of(doc)}" if extent_of(doc).present?
-      parts << 'digitized' if digitized?(doc)
-      parts.join(', ')
-    end
-
-    def title_of(doc)
-      Array(doc['normalized_title_ssm']).first.presence || Array(doc['title_tesim']).first.presence || doc.id
-    end
-
-    def collection_title_of(doc)
-      Array(doc['collection_title_tesim']).first.presence
-    end
-
-    # The closest thing to a "format" signal already indexed (e.g. "2
-    # audiocassette(s)", "636 box(es)") - lets the model characterize the
-    # material's nature without us needing a dedicated genre/format field.
-    def extent_of(doc)
-      Array(doc['extent_ssm']).first.presence
-    end
-
-    def repository_of(doc)
-      Array(doc['repository_ssim']).first
-    end
-
-    def digitized?(doc)
-      Array(doc['has_online_content_ssim']).include?(true) || doc['has_online_content_ssim'] == true
     end
 
     # HTML-escape the ENTIRE model response first, then substitute only our own
@@ -179,7 +156,7 @@ module SemanticSearch
     def cache_key(search_state)
       normalized_query = search_state.query_param.to_s.strip.downcase.gsub(/\s+/, ' ')
       filters = search_state.params[:f].to_h.sort.to_s
-      "semantic_search/results_summary/#{Settings.results_summary.model}/v3/#{normalized_query}/#{filters}"
+      "semantic_search/results_summary/#{Settings.results_summary.model}/v4/#{normalized_query}/#{filters}"
     end
   end
 end
