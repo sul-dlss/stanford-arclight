@@ -508,7 +508,11 @@ RSpec.describe 'MCP endpoint' do
       # The semantic query's json.query clause is sent as a JSON POST body, not query-string params.
       hybrid_body = JSON.parse(requests.fetch(0).fetch(:data))
       should = hybrid_body.dig('query', 'bool', 'should')
-      expect(should.first).to eq('edismax' => { 'query' => 'shipwrecks' })
+      # The component-count boost formula itself is covered in search_builder_spec.
+      expect(should.first['edismax']).to include(
+        'query' => 'shipwrecks',
+        'boost' => a_string_including('total_component_count_is')
+      )
       expect(should.last).to eq('{!knn f=embedding_vector topK=100}[0.1,0.2,0.3]')
       expect(hybrid_body.dig('params', 'q')).to be_nil
 
