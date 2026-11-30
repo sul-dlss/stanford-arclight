@@ -73,7 +73,8 @@ semantic_search:
 results_summary:
   enabled: true
   model: claude-haiku
-  max_documents: 6
+  # Candidates the model sees and may cite - a full default page (10), up to 15.
+  max_documents: 15
   timeout: 8
   cache_ttl: 3600
   # Current Claude models think by default, and the hidden thinking counts
