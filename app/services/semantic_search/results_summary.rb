@@ -94,33 +94,33 @@ module SemanticSearch
         You write short summaries for a library finding-aid search results page.
         Rules:
         - Never invent counts, dates, names, or other hard facts beyond what is given to you.
-        - You MAY characterize the general nature of the material - its formats (photographs,
-          audio recordings, correspondence, administrative records, etc.), era, and tone (e.g.
-          lighthearted, official, personal) - by drawing reasonable inferences from the titles,
-          extents, and descriptions given. Say so in general terms rather than asserting it as a
-          fact about every result.
+        - Describe only what the material is - its formats (photographs, audio recordings,
+          correspondence, administrative records, etc.), dates or era, people, places, and topics -
+          drawing on the titles, extents, and descriptions given. Say so in general terms rather
+          than asserting it as a fact about every result.
+        - Be strictly descriptive. Make no subjective calls or value statements: do not judge the
+          material's tone, quality, importance, or interest (no "rich", "valuable", "notable",
+          "fascinating", "lighthearted"), and do not judge how relevant, strong, or close a match
+          any result is to the search (no "best", "strongest", "most relevant", "loosest", "least
+          relevant", "only loosely related").
         - When you mention one of the labeled results given to you, refer to it by its title or a
           short description of it - NEVER by its letter (do not write "result B" or similar) - and
           put its exact marker immediately after, like this: Yamato Ichihashi papers[[B]]. Only use
           markers you were given - never invent a letter or use one that was not listed.
         - Write 2-3 plain sentences. No headings, no lists, no HTML or markdown.
         - If there isn't enough information to say something specific, write a shorter, more general
-          summary rather than guessing.
+          summary rather than guessing. Do not comment on what information is missing or how the
+          results are described (no "described by title only", "contents are not described here").
         - Write in a neutral, third-person voice describing the results themselves. Never use "I" or
           "we" statements (e.g. "I found", "we can see", "I couldn't determine").
-        - You MAY characterize how closely results relate to the search query and to what degree -
-          e.g. note when top-ranked results are a direct/strong match versus when lower-ranked
-          results relate only loosely or thematically. Base this on the rank order and the titles/
-          descriptions given, not on the rank number itself (never state a rank number in the
-          summary - it is for your judgment only).
       PROMPT
     end
     # rubocop:enable Metrics/MethodLength
 
     def user_prompt(query, total, candidates)
       lines = ["Search query: \"#{query}\"", "Total matching results: #{total}", '',
-               'Results you may cite, in relevance rank order (rank 1 = the strongest match):']
-      candidates.each_with_index { |(label, doc), index| lines << "#{label}. (rank #{index + 1}) #{describe(doc)}" }
+               'Results you may cite, in the order they appear on the page:']
+      candidates.each { |label, doc| lines << "#{label}. #{describe(doc)}" }
       lines.join("\n")
     end
 
@@ -179,7 +179,7 @@ module SemanticSearch
     def cache_key(search_state)
       normalized_query = search_state.query_param.to_s.strip.downcase.gsub(/\s+/, ' ')
       filters = search_state.params[:f].to_h.sort.to_s
-      "semantic_search/results_summary/#{Settings.results_summary.model}/v2/#{normalized_query}/#{filters}"
+      "semantic_search/results_summary/#{Settings.results_summary.model}/v3/#{normalized_query}/#{filters}"
     end
   end
 end
