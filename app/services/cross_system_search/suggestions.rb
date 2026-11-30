@@ -146,7 +146,14 @@ module CrossSystemSearch
         - Never invent or restate a specific count as a fact - the real total is shown separately by
           the app. Do not state a number.
         - Write the sentence honestly either way - if UNRELATED, describe what the sample actually
-          contains rather than pretending it relates to the query.
+          contains rather than pretending it relates to the query, but do not comment on the
+          mismatch itself (no "with no clear focus on...", "nothing specifically about...").
+        - The sentence must be strictly descriptive - formats, dates or eras, people, places, and
+          topics. Make no subjective calls or value statements: do not judge the material's quality,
+          importance, or interest (no "rich", "valuable", "notable", "fascinating"), and do not say
+          how relevant, strong, or close a match it is to the search (no "best", "strongest", "most
+          relevant", "loosest", "least relevant", "only loosely related"). The relevance judgment
+          belongs only in the middle field, never in the sentence.
         - Write in a neutral, third-person voice. No headings, no lists, no markdown, no citations.
       PROMPT
     end
@@ -198,7 +205,7 @@ module CrossSystemSearch
 
     def cache_key(query)
       normalized_query = query.to_s.strip.downcase.gsub(/\s+/, ' ')
-      "cross_system_search/suggestions/#{Settings.cross_system_search.model}/v5/#{normalized_query}"
+      "cross_system_search/suggestions/#{Settings.cross_system_search.model}/v6/#{normalized_query}"
     end
   end
   # rubocop:enable Metrics/ModuleLength
