@@ -322,11 +322,8 @@ class CatalogController < ApplicationController
       last_word_connector: '<br/>'
     }
 
-    config.add_indexed_terms_field 'names_coll', field: 'names_coll_ssim', separator_options: {
-      words_connector: '<br/>',
-      two_words_connector: '<br/>',
-      last_word_connector: '<br/>'
-    }, helper_method: :link_to_name_facet
+    config.add_indexed_terms_field 'names_coll', accessor: :names_coll_with_roles, link_to_facet: 'names',
+                                                 component: Arclight::NamesWithRolesFieldComponent
 
     config.add_indexed_terms_field 'places', field: 'places_ssim', link_to_facet: true, separator_options: {
       words_connector: '<br/>',
@@ -384,11 +381,8 @@ class CatalogController < ApplicationController
       last_word_connector: '<br/>'
     }
 
-    config.add_component_indexed_terms_field 'names', field: 'names_ssim', separator_options: {
-      words_connector: '<br/>',
-      two_words_connector: '<br/>',
-      last_word_connector: '<br/>'
-    }, helper_method: :link_to_name_facet
+    config.add_component_indexed_terms_field 'names', accessor: :names_with_roles, link_to_facet: 'names',
+                                                      component: Arclight::NamesWithRolesFieldComponent
 
     config.add_component_indexed_terms_field 'places', field: 'places_ssim', link_to_facet: true, separator_options: {
       words_connector: '<br/>',
