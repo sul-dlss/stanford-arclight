@@ -85,9 +85,9 @@
     "@parcel/watcher-win32-arm64" "2.6.0"
     "@parcel/watcher-win32-x64" "2.6.0"
 
-"arclight@github:projectblacklight/arclight#4ac33b6603e9df0395bc4b8fc2c9eadf850e9864":
+"arclight@github:projectblacklight/arclight#56012ca242a00a27575b85f3c1c54cf5a11c53cf":
   version "2.0.0-alpha"
-  resolved "https://codeload.github.com/projectblacklight/arclight/tar.gz/4ac33b6603e9df0395bc4b8fc2c9eadf850e9864"
+  resolved "https://codeload.github.com/projectblacklight/arclight/tar.gz/56012ca242a00a27575b85f3c1c54cf5a11c53cf"
 
 blacklight-frontend@^9.0.0:
   version "9.3.0"
