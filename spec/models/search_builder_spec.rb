@@ -6,7 +6,9 @@ RSpec.describe SearchBuilder do
   subject(:search_builder) { described_class.new scope }
 
   let(:blacklight_config) { Blacklight::Configuration.new }
-  let(:scope) { instance_double ApplicationController, blacklight_config:, action_name: nil }
+  let(:scope) do
+    instance_double CatalogController, blacklight_config:, action_name: nil, search_state_class: Arclight::SearchState
+  end
 
   describe '#apply_group_sort_parameter' do
     subject(:solr_parameters) do

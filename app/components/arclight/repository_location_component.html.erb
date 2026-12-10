@@ -8,7 +8,7 @@
         <%= image_tag repository.thumbnail_url, alt: '', class: 'img-fluid float-left' %>
       <% end %>
       <div>
-        <%= link_to(repository.name, helpers.search_action_url(f: { repository: [repository.name], level: ['Collection'] })) %>
+        <%= link_to(repository.name, helpers.search_action_url(f: { repository: [repository.name], collections: ['only'] })) %>
       </div>
     </div>
     <div class='al-in-person-repository-location'>

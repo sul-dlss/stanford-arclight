@@ -69,7 +69,7 @@ class CatalogController < ApplicationController
     # config.bookmark_icon_component = Blacklight::Icons::BookmarkIconComponent
     config.track_search_session.applied_params_component = SearchContext::NullServerAppliedParamsComponent
 
-    config.add_results_collection_tool(:group_toggle)
+    config.add_results_collection_tool(:group_toggle, component: Arclight::GroupToggleComponent)
     config.add_results_collection_tool(:sort_widget)
     config.add_results_collection_tool(:per_page_widget)
     config.add_results_collection_tool(:view_type_group)
@@ -77,6 +77,7 @@ class CatalogController < ApplicationController
     # solr field configuration for search results/index views
     config.index.partials = %i[arclight_index_default]
     config.index.title_field = 'normalized_title_ssm'
+    config.index.html_title_field = 'normalized_title_ssm'
     config.index.display_type_field = 'level_ssm'
     config.index.document_component = Arclight::SearchResultComponent
     config.index.group_component = Arclight::GroupComponent
@@ -87,7 +88,8 @@ class CatalogController < ApplicationController
     # config.index.thumbnail_field = 'thumbnail_path_ss'
 
     # solr field configuration for document/show views
-    # config.show.title_field = 'title_display'
+    config.show.title_field = 'normalized_title_ssm'
+    config.show.html_title_field = 'normalized_title_ssm'
     config.show.document_component = DocumentComponent
     config.show.sidebar_component = Arclight::SidebarComponent
     config.show.breadcrumb_component = BreadcrumbsHierarchyComponent
@@ -205,13 +207,6 @@ class CatalogController < ApplicationController
     # as well as in URLs -- so changing it after deployment may break bookmarked
     # urls.  A display label will be automatically calculated from the :key,
     # or can be specified manually to be different.
-
-    config.add_search_field 'within_collection' do |field|
-      field.include_in_simple_select = false
-      field.solr_parameters = {
-        fq: '-level_ssim:Collection'
-      }
-    end
 
     # Field-based searches. We have registered handlers in the Solr configuration
     # so we have Blacklight use the `qt` parameter to invoke them
@@ -429,7 +424,7 @@ class CatalogController < ApplicationController
     # EMAIL RECORD FIELDS
     # =================
 
-    config.add_email_field 'normalized_title', accessor: true, label: 'Title'
+    config.add_email_field 'normalized_title', accessor: :plain_normalized_title, label: 'Title'
     config.add_email_field 'short_description', accessor: true, label: 'Description',
                                                 if: lambda { |_context, _field_config, document|
                                                       document.short_description.present?

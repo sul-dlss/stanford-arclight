@@ -16,7 +16,7 @@ RSpec.describe CsvService do
             collection_unitid: 'collection_1',
             eadid: 'ead_1',
             level: 'level_1',
-            normalized_title: 'Title 1',
+            plain_normalized_title: 'Title 1',
             normalized_date: 'Date 1',
             containers: ['Container 1', 'Container 2'],
             repository: 'A repository',

@@ -2,7 +2,7 @@
   "name": "app",
   "private": "true",
   "dependencies": {
-    "arclight": "^1.0.0",
+    "arclight": "github:projectblacklight/arclight#4ac33b6603e9df0395bc4b8fc2c9eadf850e9864",
     "blacklight-frontend": "^9.0.0",
     "bootstrap": "^5",
     "sass": "^1.59.3"
