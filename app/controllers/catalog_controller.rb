@@ -282,7 +282,8 @@ class CatalogController < ApplicationController
     # ===========================
 
     # Collection Show Page - Summary Section
-    config.add_summary_field 'creators', field: 'creator_ssim', link_to_facet: true
+    config.add_summary_field 'creators', accessor: :creators_with_roles, link_to_facet: 'creators',
+                                         component: Arclight::NamesWithRolesFieldComponent
     config.add_summary_field 'abstract', field: 'abstract_html_tesm', helper_method: :render_html_tags
     config.add_summary_field 'unitid_ssm', label: 'Call number'
     config.add_summary_field 'extent', field: 'extent_ssm'
@@ -346,7 +347,8 @@ class CatalogController < ApplicationController
     }, if: lambda { |_context, _field_config, document|
       document.containers.present?
     }
-    config.add_component_field 'creators', field: 'creator_ssim', link_to_facet: true
+    config.add_component_field 'creators', accessor: :creators_with_roles, link_to_facet: 'creators',
+                                           component: Arclight::NamesWithRolesFieldComponent
     config.add_component_field 'abstract', field: 'abstract_html_tesm', helper_method: :render_html_tags
     config.add_component_field 'extent', field: 'extent_ssm'
     config.add_component_field 'scopecontent', field: 'scopecontent_html_tesm', helper_method: :render_html_tags
