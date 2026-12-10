@@ -35,7 +35,7 @@ class CsvService
           doc.collection_unitid,
           doc.eadid,
           doc.level,
-          ActionController::Base.helpers.strip_tags(doc.normalized_title),
+          doc.plain_normalized_title,
           doc.normalized_date,
           doc.containers&.join('|'),
           ActionController::Base.helpers.strip_tags(doc.abstract_or_scope),

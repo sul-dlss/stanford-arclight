@@ -10,20 +10,20 @@ RSpec.describe 'Searching', :js do
       # Fill in the search input with some text
       fill_in 'q', with: 'Example search query'
 
-      within '.search-btn-wrapper' do
-        click_on 'Search'
-      end
+      click_on 'Search'
     end
 
-    it 'renders the search results page with default params' do
-      expect(page).to have_text(/You searched for:\s*Keyword Example search query/)
-      expect(page.current_url).to include('group=true&search_field=keyword&q=Example+search+query')
+    it 'groups the results by collection by default' do
+      expect(page).to have_text(/Your selections:\s*Example search query/)
+      expect(page).to have_css('.result-type-group .active', text: 'Grouped by collection')
+      expect(page.current_url).not_to include('group=')
     end
 
-    it 'creates Clear all link with the group=true parameter' do
+    it 'keeps results grouped by collection after Clear all' do
       click_on('Clear all')
 
-      expect(page).to have_current_path(search_catalog_path(group: true))
+      expect(page).to have_current_path(search_catalog_path)
+      expect(page).to have_css('.result-type-group .active', text: 'Grouped by collection')
     end
   end
 
@@ -31,24 +31,20 @@ RSpec.describe 'Searching', :js do
     it 'does not group by collection' do
       visit solr_document_path(id: 'ars0043')
       fill_in 'q', with: 'jazz'
-      within '.search-btn-wrapper' do
-        click_on 'Search'
-      end
-      expect(page).to have_text(/You searched for:\s*Keyword jazz/)
-      expect(page.current_url).not_to include('group=true')
+      click_on 'Search'
+      expect(page).to have_text(/Your selections:\s*jazz/)
+      expect(page).to have_css('.result-type-group .active', text: 'All results')
     end
   end
 
-  context 'when the level facet is limited to collections' do
+  context 'when results are limited to collections' do
     it 'does not group by collection' do
       visit arclight_engine.collections_path
       fill_in 'q', with: 'knuth'
-      within '.search-btn-wrapper' do
-        click_on 'Search'
-      end
+      click_on 'Search'
 
-      expect(page).to have_text(/You searched for:\s*Keyword knuth/)
-      expect(page.current_url).not_to include('group=true')
+      expect(page).to have_text(/Your selections:\s*knuth/)
+      expect(page).to have_css('.result-type-group .active', text: 'All results')
     end
   end
 
@@ -57,11 +53,9 @@ RSpec.describe 'Searching', :js do
       visit solr_document_path(id: 'ars0043')
       fill_in 'q', with: 'jazz'
       select('All collections', from: 'within_collection')
-      within '.search-btn-wrapper' do
-        click_on 'Search'
-      end
-      expect(page).to have_text(/You searched for:\s*Keyword jazz/)
-      expect(page.current_url).to include('group=true')
+      click_on 'Search'
+      expect(page).to have_text(/Your selections:\s*jazz/)
+      expect(page).to have_css('.result-type-group .active', text: 'Grouped by collection')
     end
   end
 
@@ -69,9 +63,7 @@ RSpec.describe 'Searching', :js do
     before do
       visit search_catalog_path
       fill_in 'q', with: 'Academy of Ancient Music - Broadway Celebration'
-      within '.search-btn-wrapper' do
-        click_on 'Search'
-      end
+      click_on 'Search'
     end
 
     it 'returns the expected number of results' do

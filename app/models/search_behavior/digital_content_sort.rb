@@ -15,16 +15,16 @@ module SearchBehavior
     private
 
     def blank_query?
-      blacklight_params[:q].blank?
+      search_state.params[:q].blank?
     end
 
     def access_and_collection_facets_applied?
-      blacklight_params[:f]&.fetch('access', [])&.include?('digital_content') &&
-        blacklight_params[:f]&.fetch('collection', []).present?
+      search_state.params[:f]&.fetch('access', [])&.include?('digital_content') &&
+        search_state.params[:f]&.fetch('collection', []).present?
     end
 
     def relevance_sort?
-      blacklight_params[:sort] == 'relevance' || blacklight_params[:sort].blank?
+      search_state.params[:sort] == 'relevance' || search_state.params[:sort].blank?
     end
   end
 end

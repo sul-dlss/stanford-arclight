@@ -71,7 +71,8 @@ group :test do
   gem 'webmock'
 end
 
-gem 'arclight', '>= 1.1.0', '< 2'
+# TODO: pin to a released 2.0.0 once available
+gem 'arclight', github: 'projectblacklight/arclight', branch: 'main'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
