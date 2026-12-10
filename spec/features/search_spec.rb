@@ -13,15 +13,17 @@ RSpec.describe 'Searching', :js do
       click_on 'Search'
     end
 
-    it 'renders the search results page with default params' do
+    it 'groups the results by collection by default' do
       expect(page).to have_text(/Your selections:\s*Example search query/)
-      expect(page.current_url).to include('group=true&search_field=keyword&q=Example+search+query')
+      expect(page).to have_css('.result-type-group .active', text: 'Grouped by collection')
+      expect(page.current_url).not_to include('group=')
     end
 
-    it 'creates Clear all link with the group=true parameter' do
+    it 'keeps results grouped by collection after Clear all' do
       click_on('Clear all')
 
-      expect(page).to have_current_path(search_catalog_path(group: true))
+      expect(page).to have_current_path(search_catalog_path)
+      expect(page).to have_css('.result-type-group .active', text: 'Grouped by collection')
     end
   end
 
@@ -31,7 +33,7 @@ RSpec.describe 'Searching', :js do
       fill_in 'q', with: 'jazz'
       click_on 'Search'
       expect(page).to have_text(/Your selections:\s*jazz/)
-      expect(page.current_url).not_to include('group=true')
+      expect(page).to have_css('.result-type-group .active', text: 'All results')
     end
   end
 
@@ -42,7 +44,7 @@ RSpec.describe 'Searching', :js do
       click_on 'Search'
 
       expect(page).to have_text(/Your selections:\s*knuth/)
-      expect(page.current_url).not_to include('group=true')
+      expect(page).to have_css('.result-type-group .active', text: 'All results')
     end
   end
 
@@ -53,7 +55,7 @@ RSpec.describe 'Searching', :js do
       select('All collections', from: 'within_collection')
       click_on 'Search'
       expect(page).to have_text(/Your selections:\s*jazz/)
-      expect(page.current_url).to include('group=true')
+      expect(page).to have_css('.result-type-group .active', text: 'Grouped by collection')
     end
   end
 

@@ -10,39 +10,45 @@ RSpec.describe SearchBuilder do
     instance_double CatalogController, blacklight_config:, action_name: nil, search_state_class: Arclight::SearchState
   end
 
-  describe '#apply_group_sort_parameter' do
+  describe 'group sort (provided by Arclight::SearchBehavior#add_group_sort)' do
     subject(:solr_parameters) do
-      search_builder.with(query).processed_parameters
+      described_class.new(catalog_scope).with(query).processed_parameters
     end
 
-    context 'when the results are grouped' do
-      context 'when there is no query and results are sorted by relevance' do
-        let(:query) { { q: '', group: 'true', sort: 'relevance' } }
+    # Use the app's real config so the relevance sort is the one users get
+    let(:catalog_scope) do
+      instance_double CatalogController, blacklight_config: CatalogController.blacklight_config,
+                                         action_name: nil, search_state_class: Arclight::SearchState
+    end
+    # Components in finding aid order (sort_isi), with the collection (sort_isi 0) last
+    let(:component_order_collection_last) { 'map(sort_isi,0,0,2147483647) asc' }
 
-        it 'sets the group.sort solr parameter' do
-          expect(solr_parameters['group.sort']).to eq('if(eq(sort_isi,0),0,div(1,field(sort_isi))) desc')
-        end
+    context 'when grouped results have no query and are sorted by relevance' do
+      let(:query) { { q: '', group: 'true', sort: 'relevance' } }
+
+      it 'lists the components of each collection in order with the collection last' do
+        expect(solr_parameters['group.sort']).to eq(component_order_collection_last)
       end
+    end
 
-      context 'when there is no query and sort is not set (and defaults to relevance)' do
-        let(:query) { { q: '', group: 'true' } }
+    context 'when grouped results have no query and no sort (defaults to relevance)' do
+      let(:query) { { q: '', group: 'true' } }
 
-        it 'sets the group.sort solr parameter' do
-          expect(solr_parameters['group.sort']).to eq('if(eq(sort_isi,0),0,div(1,field(sort_isi))) desc')
-        end
+      it 'lists the components of each collection in order with the collection last' do
+        expect(solr_parameters['group.sort']).to eq(component_order_collection_last)
       end
+    end
 
-      context 'when there is a query' do
-        let(:query) { { q: 'a query', group: 'true' } }
+    context 'when grouped results have a query' do
+      let(:query) { { q: 'a query', group: 'true' } }
 
-        it 'does not set the group.sort solr parameter' do
-          expect(solr_parameters['group.sort']).to be_nil
-        end
+      it 'does not set the group.sort solr parameter' do
+        expect(solr_parameters['group.sort']).to be_nil
       end
     end
 
     context 'when results are not grouped' do
-      let(:query) { { q: '', sort: 'relevance' } }
+      let(:query) { { q: '', group: 'false', sort: 'relevance' } }
 
       it 'does not set the group.sort solr parameter' do
         expect(solr_parameters['group.sort']).to be_nil

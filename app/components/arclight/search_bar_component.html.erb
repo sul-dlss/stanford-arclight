@@ -1,9 +1,8 @@
 <%= render(Blacklight::SearchBarComponent.new(
       **@kwargs,
-      params: @params.merge(f: (@params[:f] || {}).except(:collection), group: true),
+      params: params_without_collection,
                             q: @q,
-                            search_field: @search_field,
-                            form_options: { data: { controller: "search-form" } })) do |c| %>
+                            search_field: @search_field)) do |c| %>
 
   <% c.with_prepend do %>
     <label class="visually-hidden" for="within_collection">

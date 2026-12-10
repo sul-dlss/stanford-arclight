@@ -6,6 +6,9 @@ class CatalogController < ApplicationController
   include BlacklightRangeLimit::ControllerOverride
   include Arclight::Catalog
 
+  # Set after Arclight::Catalog, which sets its own search state class
+  self.search_state_class = SearchState
+
   # Protect searches with bot_challenge_page & turnstile
   # See: https://github.com/samvera-labs/bot_challenge_page
   #
