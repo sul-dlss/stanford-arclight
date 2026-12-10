@@ -8,7 +8,8 @@ class SearchState < Arclight::SearchState
   # submits an empty collection filter (f[collection][]=). ArcLight treats any
   # collection filter as a search within one collection and turns off default grouping,
   # so ignore blank values here. Otherwise this is Arclight::SearchState#default_grouped?
-  # TODO: Remove once fixed upstream in ArcLight.
+  # TODO: Remove this class (and CatalogController's search_state_class) once
+  # https://github.com/projectblacklight/arclight/issues/1773 is fixed.
   def default_grouped?
     Arclight::Engine.config.default_grouped_results &&
       controller.action_name == 'index' &&
