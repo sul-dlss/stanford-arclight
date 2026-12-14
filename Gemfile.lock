@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/projectblacklight/arclight.git
-  revision: 56012ca242a00a27575b85f3c1c54cf5a11c53cf
+  revision: e88c65fe2f6cb5cf7a671649fa806e46f77ef660
   branch: main
   specs:
     arclight (2.0.0.alpha)
