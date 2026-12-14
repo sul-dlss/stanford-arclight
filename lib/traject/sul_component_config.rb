@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'arclight'
+require_relative 'sul/digital_objects'
 require_relative 'sul/normalized_title'
 
 settings do
@@ -19,7 +20,7 @@ load_config_file(File.expand_path("#{Arclight::Engine.root}/lib/arclight/traject
 
 # Some finding aids in OAC have empty elements that are indexed as empty strings in Solr.
 # We want to remove these. This is not an issue with finding aids produced by ArchivesSpace.
-each_record do |_record, context|
+each_record do |record, context|
   context.output_hash['creator_ssim']&.reject!(&:blank?)
   # Remove whitespace before trailing periods but keep the period. Common issue with ASpace-produced EAD.
   context.output_hash['language_ssim']&.map! { |value| value.gsub(/\s+\.\s*$/, '.').strip }
@@ -30,4 +31,6 @@ each_record do |_record, context|
   context.output_hash['unitid_ssm']&.reject! { |v| v.match?(%r{^/repositories/\d+/archival_objects/\d+$}) }
   # Store a hashed version of the id for blacklight dynamic sitemaps
   context.output_hash['hashed_id_ssi'] = [Digest::MD5.hexdigest(context.output_hash['id'].first)]
+  # Only count digital objects readers can open (see Sul::DigitalObjects)
+  Sul::DigitalObjects.filter!(record, context.output_hash, xpath: './/dao|.//daogrp')
 end
