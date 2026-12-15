@@ -1,17 +1,3 @@
-GIT
-  remote: https://github.com/projectblacklight/arclight.git
-  revision: e88c65fe2f6cb5cf7a671649fa806e46f77ef660
-  branch: main
-  specs:
-    arclight (2.0.0.alpha)
-      benchmark
-      blacklight (>= 9.0.0, < 10)
-      gretel
-      rails (>= 8.1, < 9)
-      traject (~> 3.0)
-      traject_plus (~> 2.0)
-      zeitwerk (~> 2.6)
-
 GEM
   remote: https://rubygems.org/
   specs:
@@ -95,6 +81,14 @@ GEM
     afm (1.0.1)
     airbrussh (1.6.2)
       sshkit (>= 1.6.1, != 1.7.0)
+    arclight (2.0.0.rc1)
+      benchmark
+      blacklight (>= 9.0.0, < 10)
+      gretel
+      rails (>= 8.1, < 9)
+      traject (~> 3.0)
+      traject_plus (~> 2.0)
+      zeitwerk (~> 2.6)
     ast (2.4.3)
     base64 (0.3.0)
     bcrypt (3.1.22)
@@ -622,7 +616,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  arclight!
+  arclight (= 2.0.0.rc1)
   blacklight-locale_picker
   blacklight_dynamic_sitemap
   blacklight_range_limit (~> 9)
