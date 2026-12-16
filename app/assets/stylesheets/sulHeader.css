@@ -29,11 +29,6 @@
     flex: 0 0 100%;
     max-width: 100%;
   }
-
-  .searchtips-links {
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
 }
 
 @media (min-width: 992px) {
