@@ -75,6 +75,7 @@ gem 'arclight', '>= 1.1.0', '< 2'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
+  gem 'bundler-audit', require: false
   gem 'debug'
   gem 'rspec-rails', '~> 7.1'
   gem 'rubocop', require: false
