@@ -6,7 +6,7 @@
 require_relative 'config/application'
 
 task(:default).clear
-task default: :ci
+task default: %i[rubocop ci]
 
 Rails.application.load_tasks
 
@@ -34,7 +34,7 @@ unless Rails.env.production?
 end
 
 desc 'Run tests in generated test Rails app with generated Solr instance running'
-task ci: %i[rubocop environment] do
+task ci: :environment do
   ENV['environment'] = 'test'
   with_solr do
     Rake::Task['seed'].invoke
