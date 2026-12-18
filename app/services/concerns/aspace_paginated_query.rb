@@ -5,7 +5,7 @@ module AspacePaginatedQuery
   PAGE_SIZE = 250
 
   def each(&block)
-    return enum_for(:each) unless block_given?
+    return enum_for(:each) unless block
 
     this_page = 0
     last_page = nil

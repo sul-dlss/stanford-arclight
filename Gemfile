@@ -76,22 +76,22 @@ gem 'arclight', '>= 1.1.0', '< 2'
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug'
-  gem 'solr_wrapper', '>= 0.3'
   gem 'rspec-rails', '~> 7.1'
   gem 'rubocop', require: false
+  gem 'rubocop-capybara', require: false
   gem 'rubocop-factory_bot', require: false
   gem 'rubocop-performance', require: false
   gem 'rubocop-rails', require: false
   gem 'rubocop-rspec', require: false
   gem 'rubocop-rspec_rails', require: false
-  gem 'rubocop-capybara', require: false
+  gem 'solr_wrapper', '>= 0.3'
 end
-gem 'rsolr', '>= 1.0', '< 3'
-gem 'devise'
-gem 'devise-guests', '~> 0.8'
 gem 'blacklight_dynamic_sitemap'
 gem 'blacklight-locale_picker'
 gem 'blacklight_range_limit', '~> 9'
+gem 'devise'
+gem 'devise-guests', '~> 0.8'
+gem 'rsolr', '>= 1.0', '< 3'
 
 gem 'bot_challenge_page', '~> 1.0.0'
 
