@@ -48,7 +48,6 @@ class CatalogController < ApplicationController
     ## parameters included in the Blacklight-jetty document requestHandler.
     #
     config.default_document_solr_params = {
-      qt: 'document',
       fl: '*,collection:[subquery]',
       'collection.q': '{!terms f=id v=$row._root_}',
       'collection.defType': 'lucene',
@@ -197,59 +196,44 @@ class CatalogController < ApplicationController
     # "fielded" search configuration. Used by pulldown among other places.
     # For supported keys in hash, see rdoc for Blacklight::SearchFields
     #
-    # Search fields will inherit the :qt solr request handler from
-    # config[:default_solr_parameters], OR can specify a different one
-    # with a :qt key/value. Below examples inherit, except for subject
-    # that specifies the same :qt as default for our own internal
-    # testing purposes.
-    #
     # The :key is what will be used to identify this BL search field internally,
     # as well as in URLs -- so changing it after deployment may break bookmarked
     # urls.  A display label will be automatically calculated from the :key,
     # or can be specified manually to be different.
 
-    # Field-based searches. We have registered handlers in the Solr configuration
-    # so we have Blacklight use the `qt` parameter to invoke them
-    config.add_search_field 'keyword', label: 'Keyword' do |field|
-      field.qt = 'search' # default
-    end
+    # Fielded searches set qf/pf from variables defined in solrconfig.xml; keyword uses its defaults
+    config.add_search_field 'keyword', label: 'Keyword'
     config.add_search_field 'name', label: 'Name' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_name}',
         pf: '${pf_name}'
       }
     end
     config.add_search_field 'place', label: 'Place' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_place}',
         pf: '${pf_place}'
       }
     end
     config.add_search_field 'subject', label: 'Subject' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_subject}',
         pf: '${pf_subject}'
       }
     end
     config.add_search_field 'title', label: 'Title' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_title}',
         pf: '${pf_title}'
       }
     end
     config.add_search_field 'container', label: 'Container' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_container}',
         pf: '${pf_container}'
       }
     end
     config.add_search_field 'call_number', label: 'Call number' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_identifier}',
         pf: '${pf_identifier}'
@@ -258,7 +242,6 @@ class CatalogController < ApplicationController
 
     # These are the parameters passed through in search_state.params_for_search
     config.search_state_fields += %i[id group hierarchy_context original_document]
-    config.search_state_fields << { original_parents: [] }
 
     # "sort results by" select (pulldown)
     # label in pulldown is followed by the name of the SOLR field to sort by and

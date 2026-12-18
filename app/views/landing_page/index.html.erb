@@ -11,7 +11,7 @@
         <div class="mt-2">
           <%= render(LandingPageSearchBarComponent.new(
             url: search_action_url,
-            params: search_state.params_for_search.except(:qt),
+            params: search_state.params_for_search,
             search_field: 'keyword',
             autocomplete_path: suggest_index_catalog_path)) %>
         </div>
