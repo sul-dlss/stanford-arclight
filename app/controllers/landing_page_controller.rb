@@ -21,7 +21,7 @@ class LandingPageController < ApplicationController
     Rails.cache.fetch('site_collection_count', expires_in: 1.hour) do
       search_service = Blacklight.repository_class.new(blacklight_config)
       query = search_service.search(
-        q: 'level_ssim:Collection',
+        q: 'component_level_isim:0',
         rows: 1
       )
       query.response['numFound']

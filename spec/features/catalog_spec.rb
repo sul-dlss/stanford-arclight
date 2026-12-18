@@ -13,12 +13,12 @@ RSpec.describe 'Search Catalog Page' do
     end
 
     within('#documents') do
-      expect(page).to have_link('Archive of Recorded Sound', href: 'http://www.example.com/catalog?f%5Blevel%5D%5B%5D=Collection&f%5Brepository%5D%5B%5D=Archive+of+Recorded+Sound')
+      expect(page).to have_link('Archive of Recorded Sound', href: 'http://www.example.com/catalog?f%5Bcollections%5D%5B%5D=only&f%5Brepository%5D%5B%5D=Archive+of+Recorded+Sound')
     end
 
     click_on('Grouped by collection')
     within('#documents') do
-      expect(page).to have_link('Archive of Recorded Sound', href: 'http://www.example.com/catalog?f%5Blevel%5D%5B%5D=Collection&f%5Brepository%5D%5B%5D=Archive+of+Recorded+Sound')
+      expect(page).to have_link('Archive of Recorded Sound', href: 'http://www.example.com/catalog?f%5Bcollections%5D%5B%5D=only&f%5Brepository%5D%5B%5D=Archive+of+Recorded+Sound')
     end
   end
 end

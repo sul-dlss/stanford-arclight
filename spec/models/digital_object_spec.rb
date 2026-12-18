@@ -23,6 +23,12 @@ RSpec.describe DigitalObject do
       expect(deserialized).to be_a described_class
       expect(deserialized.label).to eq 'An object label'
       expect(deserialized.href).to eq 'https://purl.stanford.edu/aa111bb2222'
+      expect(deserialized.role).to be_nil
+    end
+
+    it 'keeps the role of a file from a <daogrp>' do
+      json = { label: 'Reel 1', href: 'https://purl.stanford.edu/aa111bb2222', role: 'audio-streaming' }.to_json
+      expect(described_class.from_json(json).role).to eq 'audio-streaming'
     end
   end
 

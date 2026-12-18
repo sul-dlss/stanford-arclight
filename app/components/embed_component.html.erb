@@ -9,7 +9,7 @@
         <ul>
           <% resources.each do |resource| %>
             <li class="al-digital-object" data-online-content-target="link" data-href-value="<%= resource.href %>">
-              <%= link_to(resource.label, resource.href) %>
+              <%= link_to(link_text(resource), resource.href) %>
               <span class="ps-1"><%= render Arclight::OnlineStatusIndicatorComponent.new(document: @document)  %></span>
               <span class="ps-1"><%= helpers.blacklight_icon('external_link') %></span>
             </li>

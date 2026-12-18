@@ -48,7 +48,6 @@ class CatalogController < ApplicationController
     ## parameters included in the Blacklight-jetty document requestHandler.
     #
     config.default_document_solr_params = {
-      qt: 'document',
       fl: '*,collection:[subquery]',
       'collection.q': '{!terms f=id v=$row._root_}',
       'collection.defType': 'lucene',
@@ -56,6 +55,7 @@ class CatalogController < ApplicationController
       'collection.rows': 1
     }
 
+    config.advanced_search.enabled = false
     config.header_component = Arclight::HeaderComponent
     config.logo_link = 'https://library.stanford.edu'
     config.full_width_layout = true
@@ -68,7 +68,7 @@ class CatalogController < ApplicationController
     # config.bookmark_icon_component = Blacklight::Icons::BookmarkIconComponent
     config.track_search_session.applied_params_component = SearchContext::NullServerAppliedParamsComponent
 
-    config.add_results_collection_tool(:group_toggle)
+    config.add_results_collection_tool(:group_toggle, component: Arclight::GroupToggleComponent)
     config.add_results_collection_tool(:sort_widget)
     config.add_results_collection_tool(:per_page_widget)
     config.add_results_collection_tool(:view_type_group)
@@ -76,6 +76,7 @@ class CatalogController < ApplicationController
     # solr field configuration for search results/index views
     config.index.partials = %i[arclight_index_default]
     config.index.title_field = 'normalized_title_ssm'
+    config.index.html_title_field = 'normalized_title_ssm'
     config.index.display_type_field = 'level_ssm'
     config.index.document_component = Arclight::SearchResultComponent
     config.index.group_component = Arclight::GroupComponent
@@ -86,7 +87,8 @@ class CatalogController < ApplicationController
     # config.index.thumbnail_field = 'thumbnail_path_ss'
 
     # solr field configuration for document/show views
-    # config.show.title_field = 'title_display'
+    config.show.title_field = 'normalized_title_ssm'
+    config.show.html_title_field = 'normalized_title_ssm'
     config.show.document_component = DocumentComponent
     config.show.sidebar_component = Arclight::SidebarComponent
     config.show.breadcrumb_component = BreadcrumbsHierarchyComponent
@@ -194,66 +196,44 @@ class CatalogController < ApplicationController
     # "fielded" search configuration. Used by pulldown among other places.
     # For supported keys in hash, see rdoc for Blacklight::SearchFields
     #
-    # Search fields will inherit the :qt solr request handler from
-    # config[:default_solr_parameters], OR can specify a different one
-    # with a :qt key/value. Below examples inherit, except for subject
-    # that specifies the same :qt as default for our own internal
-    # testing purposes.
-    #
     # The :key is what will be used to identify this BL search field internally,
     # as well as in URLs -- so changing it after deployment may break bookmarked
     # urls.  A display label will be automatically calculated from the :key,
     # or can be specified manually to be different.
 
-    config.add_search_field 'within_collection' do |field|
-      field.include_in_simple_select = false
-      field.solr_parameters = {
-        fq: '-level_ssim:Collection'
-      }
-    end
-
-    # Field-based searches. We have registered handlers in the Solr configuration
-    # so we have Blacklight use the `qt` parameter to invoke them
-    config.add_search_field 'keyword', label: 'Keyword' do |field|
-      field.qt = 'search' # default
-    end
+    # Fielded searches set qf/pf from variables defined in solrconfig.xml; keyword uses its defaults
+    config.add_search_field 'keyword', label: 'Keyword'
     config.add_search_field 'name', label: 'Name' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_name}',
         pf: '${pf_name}'
       }
     end
     config.add_search_field 'place', label: 'Place' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_place}',
         pf: '${pf_place}'
       }
     end
     config.add_search_field 'subject', label: 'Subject' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_subject}',
         pf: '${pf_subject}'
       }
     end
     config.add_search_field 'title', label: 'Title' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_title}',
         pf: '${pf_title}'
       }
     end
     config.add_search_field 'container', label: 'Container' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_container}',
         pf: '${pf_container}'
       }
     end
     config.add_search_field 'call_number', label: 'Call number' do |field|
-      field.qt = 'search'
       field.solr_parameters = {
         qf: '${qf_identifier}',
         pf: '${pf_identifier}'
@@ -262,7 +242,6 @@ class CatalogController < ApplicationController
 
     # These are the parameters passed through in search_state.params_for_search
     config.search_state_fields += %i[id group hierarchy_context original_document]
-    config.search_state_fields << { original_parents: [] }
 
     # "sort results by" select (pulldown)
     # label in pulldown is followed by the name of the SOLR field to sort by and
@@ -283,7 +262,8 @@ class CatalogController < ApplicationController
     # ===========================
 
     # Collection Show Page - Summary Section
-    config.add_summary_field 'creators', field: 'creator_ssim', link_to_facet: true
+    config.add_summary_field 'creators', accessor: :creators_with_roles, link_to_facet: 'creators',
+                                         component: Arclight::NamesWithRolesFieldComponent
     config.add_summary_field 'abstract', field: 'abstract_html_tesm', helper_method: :render_html_tags
     config.add_summary_field 'unitid_ssm', label: 'Call number'
     config.add_summary_field 'extent', field: 'extent_ssm'
@@ -323,11 +303,8 @@ class CatalogController < ApplicationController
       last_word_connector: '<br/>'
     }
 
-    config.add_indexed_terms_field 'names_coll', field: 'names_coll_ssim', separator_options: {
-      words_connector: '<br/>',
-      two_words_connector: '<br/>',
-      last_word_connector: '<br/>'
-    }, helper_method: :link_to_name_facet
+    config.add_indexed_terms_field 'names_coll', accessor: :names_coll_with_roles, link_to_facet: 'names',
+                                                 component: Arclight::NamesWithRolesFieldComponent
 
     config.add_indexed_terms_field 'places', field: 'places_ssim', link_to_facet: true, separator_options: {
       words_connector: '<br/>',
@@ -350,7 +327,8 @@ class CatalogController < ApplicationController
     }, if: lambda { |_context, _field_config, document|
       document.containers.present?
     }
-    config.add_component_field 'creators', field: 'creator_ssim', link_to_facet: true
+    config.add_component_field 'creators', accessor: :creators_with_roles, link_to_facet: 'creators',
+                                           component: Arclight::NamesWithRolesFieldComponent
     config.add_component_field 'abstract', field: 'abstract_html_tesm', helper_method: :render_html_tags
     config.add_component_field 'extent', field: 'extent_ssm'
     config.add_component_field 'scopecontent', field: 'scopecontent_html_tesm', helper_method: :render_html_tags
@@ -385,11 +363,8 @@ class CatalogController < ApplicationController
       last_word_connector: '<br/>'
     }
 
-    config.add_component_indexed_terms_field 'names', field: 'names_ssim', separator_options: {
-      words_connector: '<br/>',
-      two_words_connector: '<br/>',
-      last_word_connector: '<br/>'
-    }, helper_method: :link_to_name_facet
+    config.add_component_indexed_terms_field 'names', accessor: :names_with_roles, link_to_facet: 'names',
+                                                      component: Arclight::NamesWithRolesFieldComponent
 
     config.add_component_indexed_terms_field 'places', field: 'places_ssim', link_to_facet: true, separator_options: {
       words_connector: '<br/>',
@@ -428,7 +403,7 @@ class CatalogController < ApplicationController
     # EMAIL RECORD FIELDS
     # =================
 
-    config.add_email_field 'normalized_title', accessor: true, label: 'Title'
+    config.add_email_field 'normalized_title', accessor: :plain_normalized_title, label: 'Title'
     config.add_email_field 'short_description', accessor: true, label: 'Description',
                                                 if: lambda { |_context, _field_config, document|
                                                       document.short_description.present?
