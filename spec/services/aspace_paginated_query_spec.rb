@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe AspacePaginatedQuery do
-  let(:aspace_client) { instance_double('AspaceClient') }
+  let(:aspace_client) { instance_double(AspaceClient) }
   let(:mocked_query_class) do
     Class.new do
       include AspacePaginatedQuery

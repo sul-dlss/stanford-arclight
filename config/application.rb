@@ -1,6 +1,8 @@
-require_relative "boot"
+# frozen_string_literal: true
 
-require "rails/all"
+require_relative 'boot'
+
+require 'rails/all'
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -35,7 +37,7 @@ module StanfordArclight
 
     # This folder contains engine overrides
     # Based on https://edgeguides.rubyonrails.org/engines.html#overriding-models-and-controllers
-    overrides = Rails.root.join("app/overrides").to_s
+    overrides = Rails.root.join('app/overrides').to_s
     Rails.autoloaders.main.ignore(overrides)
 
     config.to_prepare do

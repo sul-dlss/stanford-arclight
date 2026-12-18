@@ -1,5 +1,3 @@
-inherit_from: .rubocop_todo.yml
-
 plugins:
   - rubocop-rspec
   - rubocop-performance
@@ -28,6 +26,9 @@ Layout/LineLength:
 
 Metrics/ModuleLength:
   Max: 120
+
+RSpec/NestedGroups:
+  Max: 4
 
 Metrics/ClassLength:
   Max: 120
@@ -522,6 +523,8 @@ Rails/PluckInWhere: # new in 2.7
   Enabled: true
 Rails/RedundantActiveRecordAllMethod: # new in 2.21
   Enabled: true
+  Exclude:
+    - "spec/services/aspace_repositories_spec.rb" # AspaceRepositories#all is not ActiveRecord
 Rails/RedundantPresenceValidationOnBelongsTo: # new in 2.13
   Enabled: true
 Rails/RedundantTravelBack: # new in 2.12
