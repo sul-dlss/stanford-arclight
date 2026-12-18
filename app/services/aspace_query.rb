@@ -2,7 +2,7 @@
 
 # Class that wraps logic needed to request records from ArchivesSpace via
 # a paged query: https://archivesspace.github.io/archivesspace/api/#search-this-repository
-# rubocop:disable Metrics/ClassLength
+# rubocop:disable-next Metrics/ClassLength
 class AspaceQuery
   include AspacePaginatedQuery
 
@@ -185,4 +185,3 @@ class AspaceQuery
       'literal' => true }
   end
 end
-# rubocop:enable Metrics/ClassLength

@@ -3,7 +3,7 @@
 module Arclight
   # Monkey patch DocumentDownloads to limit files to those that exist and have content
   class DocumentDownloads
-    # rubocop:disable Metrics/AbcSize
+    # rubocop:disable-next Metrics/AbcSize
     def files
       data = self.class.config[id] || self.class.config['default']
       disabled = data.delete('disabled')
@@ -18,6 +18,5 @@ module Arclight
       end
       @files = files.in_order_of(:type, %w[pdf ead])
     end
-    # rubocop:enable Metrics/AbcSize
   end
 end

@@ -3,7 +3,7 @@
 # Controller for downloading finding aid files
 class DownloadController < ApplicationController
   def show
-    doc = SolrDocument.find(params[:id])
+    doc = SolrDocument.find(params.expect(:id))
 
     respond_to do |format|
       format.xml { handle_download { send_ead(DocumentLocalFileMapper.new(document: doc, format: :xml).path) } }

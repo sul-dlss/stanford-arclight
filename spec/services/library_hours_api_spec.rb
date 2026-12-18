@@ -10,11 +10,10 @@ RSpec.describe LibraryHoursApi do
   let(:range) { {} }
 
   describe 'bad JSON' do
-    # rubocop:disable RSpec/SubjectStub
+    # rubocop:disable-next RSpec/SubjectStub
     before do
       allow(request).to receive_messages(response: '<html />')
     end
-    # rubocop:enable RSpec/SubjectStub
 
     it 'returns an empty hash' do
       expect(request.json).to be_empty
@@ -35,11 +34,11 @@ RSpec.describe LibraryHoursApi do
     let(:api_url) { request.hours_request(range).send(:api_url) }
 
     it 'constructs a url containing the library slug' do
-      expect(request.api_url).to match(%r{/libraries/green/})
+      expect(request.api_url).to include('/libraries/green/')
     end
 
     it 'constructs a url containing the location slug' do
-      expect(request.api_url).to match(%r{/locations/library-circulation/})
+      expect(request.api_url).to include('/locations/library-circulation/')
     end
 
     context 'with a range' do

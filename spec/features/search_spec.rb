@@ -17,7 +17,7 @@ RSpec.describe 'Searching', :js do
 
     it 'renders the search results page with default params' do
       expect(page).to have_text(/You searched for:\s*Keyword Example search query/)
-      expect(page.current_url).to include('group=true&search_field=keyword&q=Example+search+query')
+      expect(page).to have_current_path(/group=true&search_field=keyword&q=Example\+search\+query/)
     end
 
     it 'creates Clear all link with the group=true parameter' do
@@ -35,7 +35,7 @@ RSpec.describe 'Searching', :js do
         click_on 'Search'
       end
       expect(page).to have_text(/You searched for:\s*Keyword jazz/)
-      expect(page.current_url).not_to include('group=true')
+      expect(page).to have_no_current_path(/group=true/)
     end
   end
 
@@ -48,7 +48,7 @@ RSpec.describe 'Searching', :js do
       end
 
       expect(page).to have_text(/You searched for:\s*Keyword knuth/)
-      expect(page.current_url).not_to include('group=true')
+      expect(page).to have_no_current_path(/group=true/)
     end
   end
 
@@ -61,7 +61,7 @@ RSpec.describe 'Searching', :js do
         click_on 'Search'
       end
       expect(page).to have_text(/You searched for:\s*Keyword jazz/)
-      expect(page.current_url).to include('group=true')
+      expect(page).to have_current_path(/group=true/)
     end
   end
 

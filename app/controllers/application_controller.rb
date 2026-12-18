@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   include Blacklight::Controller
   include Blacklight::LocalePicker::Concern
   include BotChallengePage::Controller
+
   class_attribute :bot_challenge_config, default: ::BotChallengePage.config
 
   layout :determine_layout if respond_to? :layout

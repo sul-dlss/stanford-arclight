@@ -2,7 +2,7 @@
 
 # Handles submission of the feedback form
 class FeedbacksController < ApplicationController
-  # rubocop:disable Metrics/AbcSize
+  # rubocop:disable-next Metrics/AbcSize
   def create
     if verify_recaptcha(action: 'feedback', minimum_score: 0.5)
       FeedbackMailer.submit_feedback(name: params[:name], email: params[:email],
@@ -15,5 +15,4 @@ class FeedbacksController < ApplicationController
       redirect_back_or_to root_path, alert: t('.failure')
     end
   end
-  # rubocop:enable Metrics/AbcSize
 end
