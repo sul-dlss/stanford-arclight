@@ -6,6 +6,7 @@ require 'active_support/testing/time_helpers'
 
 RSpec.describe LandingPage::LibraryHoursComponent, type: :component do
   include ActiveSupport::Testing::TimeHelpers
+
   subject(:component) { described_class.new(key: 'spc') }
 
   let(:library_hours) { instance_double(LibraryHours) }

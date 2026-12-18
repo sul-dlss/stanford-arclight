@@ -733,21 +733,19 @@ RSpecRails/FileFixture: # new in 2.33
   Enabled: true
 RSpecRails/HttpStatusNameConsistency: # new in 2.32
   Enabled: true
-
-# These new cops have offenses in the codebase. Enable them one at a time.
 Layout/EmptyLinesAfterModuleInclusion: # new in 1.79
-  Enabled: false
-Style/DirectiveScope: # new in 1.90
-  Enabled: false
+  Enabled: true
 Style/KeywordArgumentsMerging: # new in 1.68
-  Enabled: false
+  Enabled: true
+Style/DirectiveScope: # new in 1.90
+  Enabled: true
 RSpec/MatchWithSimpleRegex: # new in 3.10
-  Enabled: false
+  Enabled: true
 RSpec/Output: # new in 3.9
-  Enabled: false
+  Enabled: true
 Rails/StrongParametersExpect: # new in 2.29
-  Enabled: false
-Capybara/RSpec/CurrentUrlExpectation: # new in 3.1
-  Enabled: false
+  Enabled: true
 RSpecRails/ReceivePerformLater: # new in 2.33
-  Enabled: false
+  Enabled: true
+Capybara/RSpec/CurrentUrlExpectation: # new in 3.1
+  Enabled: true

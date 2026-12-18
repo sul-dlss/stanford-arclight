@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-# rubocop: disable RSpec/MultipleMemoizedHelpers
+# rubocop:disable-next RSpec/MultipleMemoizedHelpers
 RSpec.describe GeneratePdfJob do
   let(:file_path) { '/repo/ARS.0043_ead.xml' }
   let(:file_name) { 'ARS.0043_ead.xml' }
@@ -13,8 +13,6 @@ RSpec.describe GeneratePdfJob do
   let(:stdin_double) { instance_double(IO) }
   let(:stdout_double) { instance_double(IO) }
   let(:stderr_double) { instance_double(IO) }
-  let(:wait_thread) { instance_double(Thread, join: nil, value: p) }
-  let(:process_status) { instance_double(Process::Status) }
   let(:pdf_reader) { instance_double(PDF::Reader) }
   let(:pages) { instance_double(Enumerable) }
 
@@ -94,4 +92,3 @@ RSpec.describe GeneratePdfJob do
     end
   end
 end
-# rubocop: enable RSpec/MultipleMemoizedHelpers

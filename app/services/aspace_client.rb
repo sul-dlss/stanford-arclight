@@ -4,7 +4,7 @@ require 'uri'
 require 'net/http'
 
 # Client for making requests via the ArchivesSpace API
-# rubocop:disable Metrics/ClassLength
+# rubocop:disable-next Metrics/ClassLength
 class AspaceClient
   attr_reader :base_url
 
@@ -224,7 +224,7 @@ class AspaceClient
                     options: { published: true, suppressed: false, select_fields: ['ark_name'] })
   end
 
-  # rubocop:disable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
+  # rubocop:disable-next Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
   def send_request(method, path, body = nil)
     raise ArgumentError, 'Please provide a path for the request' unless path
 
@@ -249,7 +249,6 @@ class AspaceClient
     # don't parse JSON here; we might get XML or JSON back.
     res.body
   end
-  # rubocop:enable Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/MethodLength
 
   # get a session token
   # https://archivesspace.github.io/archivesspace/api/#log-in
@@ -263,4 +262,3 @@ class AspaceClient
     end
   end
 end
-# rubocop:enable Metrics/ClassLength

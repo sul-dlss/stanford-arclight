@@ -50,7 +50,7 @@ RSpec.describe 'Collection Page' do
     end
 
     it 'displays the normalized collection id in the URL' do
-      expect(page.current_url).to eq('http://www.example.com/catalog/ars0043')
+      expect(page).to have_current_path('/catalog/ars0043')
     end
 
     it 'displays the Access and Use collapsible section in an expanded state' do
@@ -69,7 +69,7 @@ RSpec.describe 'Collection Page' do
     end
 
     it 'displays the normalized collection id in the URL' do
-      expect(page.current_url).to eq('http://www.example.com/catalog/universite-de-toulouse')
+      expect(page).to have_current_path('/catalog/universite-de-toulouse')
     end
   end
 

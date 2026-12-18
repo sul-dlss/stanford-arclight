@@ -35,13 +35,11 @@ RSpec.describe EnqueueRepositoryDownload do
   describe '.call' do
     before do
       allow(repository).to receive(:each_published_resource).and_yield(first_resource).and_yield(secound_resource)
-      allow(DownloadEadJob).to receive(:perform_later)
     end
 
     it 'enqueues resources for download' do
-      described_class.call(repository:, config:)
+      expect { described_class.call(repository:, config:) }.to have_enqueued_job(DownloadEadJob).exactly(2).times
       expect(repository).to have_received(:each_published_resource).exactly(1).time
-      expect(DownloadEadJob).to have_received(:perform_later).exactly(2).times
     end
 
     context 'when checking for updated components and agents' do
@@ -52,9 +50,8 @@ RSpec.describe EnqueueRepositoryDownload do
       end
 
       it 'used the fallback strategy when an ArgumentError is raised' do
-        described_class.call(repository:, config:)
+        expect { described_class.call(repository:, config:) }.to have_enqueued_job(DownloadEadJob).exactly(2).times
         expect(repository).to have_received(:each_published_resource).exactly(2).times
-        expect(DownloadEadJob).to have_received(:perform_later).exactly(2).times
       end
     end
   end

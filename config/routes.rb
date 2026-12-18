@@ -2,7 +2,7 @@
 
 require 'sidekiq/web'
 
-# rubocop:disable Metrics/BlockLength
+# rubocop:disable-next Metrics/BlockLength
 Rails.application.routes.draw do
   concern :range_searchable, BlacklightRangeLimit::Routes::RangeSearchable.new
   mount Blacklight::Engine => '/'
@@ -46,12 +46,11 @@ Rails.application.routes.draw do
   # - a repository shoulder (one letter followed by one digit)
   # - a UUID (with or without hyphens)
   # In the ARK spec, strings that differ only by hyphens are considered identical
-  # rubocop :disable Layout/LineLength
+  # rubocop:disable-next Layout/LineLength
   get '/findingaid/*ark_id', to: 'finding_aids#resolve', as: :findingaid,
                              constraints: lambda { |req|
                                req.params[:ark_id] =~ %r{\Aark:/#{Settings.ark_naan}/[a-z]\d(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\z}i
                              }
-  # rubocop :enable Layout/LineLength
 
   resource :feedback, only: :create
 
@@ -63,4 +62,3 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "articles#index"
 end
-# rubocop:enable Metrics/BlockLength

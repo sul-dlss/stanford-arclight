@@ -5,7 +5,7 @@ class ArkNormalizer
   NAAN = Settings.ark_naan
 
   # Adds hyphens to the UUID if missing, preserving the shoulder
-  # rubocop:disable Metrics/MethodLength
+  # rubocop:disable-next Metrics/MethodLength
   def self.normalize(ark)
     match = ark.match(%r{\Aark:/#{NAAN}/([a-z]\d)([0-9a-f]{32})\z}io)
     return ark unless match
@@ -23,5 +23,4 @@ class ArkNormalizer
 
     "ark:/#{NAAN}/#{shoulder}#{hyphenated_uuid}"
   end
-  # rubocop:enable Metrics/MethodLength
 end

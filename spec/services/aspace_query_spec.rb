@@ -11,7 +11,7 @@ RSpec.describe AspaceQuery, type: :service do
 
   describe '#query_params' do
     it 'returns query params using the aq parameter using valid JSON' do
-      # rubocop:disable Layout/LineLength
+      # rubocop:disable-next Layout/LineLength
       expect(aspace_query.query_params).to eq({ aq: '{' \
                                                     '"query":{"jsonmodel_type":"boolean_query","op":"AND","subqueries":[' \
                                                     '{"field":"publish","value":true,"jsonmodel_type":"field_query","negated":false,"literal":false},' \
@@ -19,7 +19,6 @@ RSpec.describe AspaceQuery, type: :service do
                                                     '{"field":"ead_id","value":"*","jsonmodel_type":"field_query","negated":false,"literal":false}' \
                                                     ']}' \
                                                     '}' })
-      # rubocop:enable Layout/LineLength
     end
   end
 

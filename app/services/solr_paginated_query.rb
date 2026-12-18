@@ -34,7 +34,7 @@ class SolrPaginatedQuery
     response.dig('response', 'docs').pluck(*@fields_to_return)
   end
 
-  # rubocop:disable Metrics/MethodLength
+  # rubocop:disable-next Metrics/MethodLength
   def each(&)
     return enum_for(:each) unless block_given?
 
@@ -57,7 +57,6 @@ class SolrPaginatedQuery
       each_response_handler(response).each(&)
     end
   end
-  # rubocop:enable Metrics/MethodLength
 
   delegate :repository, to: :blacklight_config
 
